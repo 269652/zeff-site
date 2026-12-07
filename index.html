@@ -131,6 +131,13 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .feature { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-top: 16px; border-top: 2px solid var(--ink); }
 .feature p { color: var(--muted); font-size: 0.96rem; }
 .feature ul { margin: 0; padding-left: 1.1em; color: var(--ink); font-size: 0.93rem; display: grid; gap: 4px; }
+.spotlight { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 32px; margin-top: 44px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.spot-text { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+.spot-text p { color: var(--muted); font-size: 0.96rem; }
+.spot-text ul { margin: 0; padding-left: 1.1em; font-size: 0.93rem; display: grid; gap: 4px; }
+.shot { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; display: block; }
+.shot figcaption { color: var(--muted); font-size: 0.85rem; }
 .sources { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
 .chip { font: 600 0.8rem var(--mono); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
 
@@ -170,6 +177,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
   section { padding-block: 52px; }
   .top nav { display: none; }
   .features, .downloads, .needs, .faq, .facts { grid-template-columns: minmax(0, 1fr); }
+  .spotlight { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   .stages { grid-template-columns: minmax(0, 1fr); }
   .stage { border-right: 0; border-bottom: 1px solid var(--line); }
   .stage:last-child { border-bottom: 0; }
@@ -184,6 +192,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     <a class="brand" href="#top" aria-label="Zeff"><img class="mark" src="favicon.svg" alt="" aria-hidden="true">Zeff</a>
     <span class="pill">Alpha 0.1</span>
     <nav aria-label="Sections">
+      <a href="demo/">Demo</a>
       <a href="#features">Features</a>
       <a href="#local">Your data</a>
       <a href="#download">Download</a>
@@ -200,7 +209,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <p class="lede">Zeff reads your mail, chats, tickets and calendar on your own computer. Every morning you get one briefing, todos with the next step ready to click, and a workspace that knows the context of everything you work on.</p>
         <div class="ctas">
           <a class="btn btn-primary" href="#download">Download the free alpha</a>
-          <a class="btn btn-ghost" href="#features">See what it does</a>
+          <a class="btn btn-ghost" href="demo/">Try the demo in your browser</a>
         </div>
         <p class="fine">Windows, macOS and Linux · free software (AGPL-3.0)</p>
       </div>
@@ -259,6 +268,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <p>Your tickets, mails and chats read by the AI each morning: what happened, what to do.</p>
           <ul>
             <li>Todos with ready actions: a reply, a mail draft, a meeting in a free slot, a transfer</li>
+            <li>Voice messages and files from WhatsApp turned into todos you can act on</li>
             <li>Open loops: what you promised and what was promised to you</li>
             <li>Context just in time before a meeting or beside a mail</li>
             <li>Repeating todos (a rate every 15th) that can't be skipped by mistake</li>
@@ -312,6 +322,18 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li>Merge requests, comments and delivery from the todo</li>
             <li>Time tracking: jobs, weekly and monthly reports, booking suggestions</li>
             <li>MCP tools so your agents can use Zeff</li>
+          </ul>
+        </div>
+      </div>
+      <div class="spotlight">
+        <div class="spot-text">
+          <span class="eyebrow">New</span>
+          <h3>From a voice message to a todo you can act on</h3>
+          <p>Someone sends you a file and a voice message on WhatsApp. Zeff downloads both without opening the chat, transcribes the voice message on your computer, and reads the file. You get one todo that says what is asked of you, with the full context and two ready actions: a reply to send, and the work handed to a coding agent with the file and the transcript.</p>
+          <ul>
+            <li>Speech to text runs locally (Whisper), nothing leaves your computer</li>
+            <li>The todo cites the chat, the transcript and the file</li>
+            <li>Actions are drafts: nothing is sent until you click</li>
           </ul>
         </div>
       </div>
